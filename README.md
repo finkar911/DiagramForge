@@ -6,6 +6,9 @@ built-in skills for AI agents.**
 Open `index.html` and draw. No build, no server, no install, no network. Everything lives
 in one folder, all state goes to `localStorage` and to plain JSON/Markdown/PNG files.
 
+**Try it right now: <https://finkar911.github.io/DiagramForge/>** — no install, runs in the
+browser.
+
 ![DiagramForge screenshot](docs/hero.png)
 
 ## Why it exists
@@ -32,6 +35,8 @@ as you typed them, in either language.
 - Translation runs over rendered text nodes and `title` / `placeholder` / `aria-label`
   attributes, and a `MutationObserver` covers dynamically created dialogs.
 - Subtrees marked `data-i18n-skip` are never touched; that is how user data is protected.
+- Strings built at runtime (`Добавлено: ${label}`) are matched by a placeholder-aware
+  dictionary entry, so one line covers every value.
 - To add a language, copy `js/i18n-en.js` and register it in `js/i18n.js`.
 
 ### Canvas
@@ -125,8 +130,16 @@ Or serve the folder with any static server if your browser restricts `file://` s
 npx serve .
 ```
 
-Load `example.json` for a plain flowchart or `example-custom.json` for custom types with
-attributes and templates.
+The diagram you see on the first run is `example.md` — an order-processing flow with one
+custom block type and three typed fields. Load it back any time with **Load** (`.md` and
+`.json` both work). `example-custom.json` shows the other attribute kinds and row templates.
+
+`example.md` is the single source for the start diagram: `js/demo-document.js` and
+`example.json` are generated from it, so edit the Markdown and regenerate:
+
+```powershell
+node tools/build-demo.js
+```
 
 ## Keyboard shortcuts
 
@@ -195,10 +208,13 @@ js/render.js          canvas rendering (SVG shapes, ports, edges)
 js/interact.js        pointer handling, drag/resize/rotate/connect/pan/zoom
 js/export.js          JSON, Markdown, PNG export and file loading
 js/main.js            palette, inspector, dialogs, chrome
+js/demo-document.js   generated copy of example.md, used as the start diagram
 js/skills-embedded.js generated copy of skills/ for the in-app download
 skills/               agent skills + format reference + generator
+tools/build-demo.js   regenerates demo-document.js and example.json from example.md
 docs/hero.png         screenshot for this README
-example.json          plain flowchart sample
+example.md            start diagram: order processing, custom type, typed fields
+example.json          the same diagram as plain JSON
 example-custom.json   custom types, all attribute kinds, templates
 ```
 

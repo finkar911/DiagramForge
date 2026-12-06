@@ -802,7 +802,7 @@ function addBlockAtViewportCenter(type) {
   saveToLocalStorage();
   document.getElementById('insp-title').focus();
   document.getElementById('insp-title').select();
-  setStatus(`Добавлено: ${typeDefinition(type).label}`, 1400);
+  setStatus(`Добавлено: ${t(typeDefinition(type).label)}`, 1400);
 }
 
 /* ------------------------------------------------------------------ */
@@ -838,7 +838,7 @@ stageEl.addEventListener('drop', e => {
   commitChange();
   renderAll();
   saveToLocalStorage();
-  setStatus(`Добавлено: ${typeDefinition(type).label}`, 1400);
+  setStatus(`Добавлено: ${t(typeDefinition(type).label)}`, 1400);
 });
 
 /* double click on empty canvas adds a process block there */

@@ -321,5 +321,11 @@ const EN = {
   "Ошибка загрузки:": "Load error:",
   "Не удалось загрузить схему:": "Could not load the diagram:",
   "Блок |": "Block |",
-  "блок по полю, маркеры меняют размер, круг сверху — поворот.": "a block across the canvas, handles resize it, the circle on top rotates it."
+  "блок по полю, маркеры меняют размер, круг сверху — поворот.": "a block across the canvas, handles resize it, the circle on top rotates it.",
+  "перетащите на поле или нажмите": "drag onto the canvas or press",
+  "перетащите на поле": "drag onto the canvas",
+  "Скилл diagram-format — формат выгрузки": "diagram-format skill — export format",
+  "Скилл diagram-reader — чтение схем": "diagram-reader skill — reading diagrams",
+  "Справочник по формату схемы": "Diagram format reference",
+  "справочник для чтения человеком, ставится куда удобно": "a reference for humans, place it anywhere"
 };

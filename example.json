@@ -1,28 +1,319 @@
 {
-  "version": 1,
-  "name": "Пример схемы",
-  "view": { "zoom": 1, "scrollX": 0, "scrollY": 0 },
+  "version": 3,
+  "name": "Пример: оформление заказа",
+  "view": {
+    "zoom": 1,
+    "scrollX": 0,
+    "scrollY": 0
+  },
+  "blockTypes": [
+    {
+      "id": "ct_mxbsjp83zqd5fw",
+      "name": "Проверка оплаты",
+      "shape": "subroutine",
+      "fill": "#fff4e5",
+      "stroke": "#f79009",
+      "w": 210,
+      "h": 118
+    }
+  ],
+  "fieldDefs": [
+    {
+      "id": "f_mxbsjp83bk0xul",
+      "type": "ct_mxbsjp83zqd5fw",
+      "name": "Ответственный",
+      "kind": "text",
+      "multi": true,
+      "options": [],
+      "attrs": []
+    },
+    {
+      "id": "f_mxbsjp837buojz",
+      "type": "ct_mxbsjp83zqd5fw",
+      "name": "Способ",
+      "kind": "list",
+      "multi": true,
+      "options": [
+        {
+          "id": "o_mxbsjp83298zvy",
+          "name": "Карта",
+          "image": ""
+        },
+        {
+          "id": "o_mxbsjp83hf7xmm",
+          "name": "СБП",
+          "image": ""
+        },
+        {
+          "id": "o_mxbsjp83u8f55a",
+          "name": "Наличные",
+          "image": ""
+        }
+      ],
+      "attrs": []
+    },
+    {
+      "id": "f_mxbsjp83cmkr2p",
+      "type": "ct_mxbsjp83zqd5fw",
+      "name": "Метки",
+      "kind": "list-image",
+      "multi": true,
+      "options": [
+        {
+          "id": "o_mxbsjp83c5mhvl",
+          "name": "Срочно",
+          "image": ""
+        },
+        {
+          "id": "o_mxbsjp830y59ow",
+          "name": "Повтор",
+          "image": ""
+        }
+      ],
+      "attrs": []
+    }
+  ],
+  "fieldDisplay": {},
   "blocks": [
-    { "id": "start", "type": "terminator", "x": 120, "y": 40, "w": 160, "h": 60, "angle": 0, "title": "Начало", "description": "", "fill": "#ffffff" },
-    { "id": "input", "type": "data", "x": 116, "y": 150, "w": 168, "h": 72, "angle": 0, "title": "Ввод данных", "description": "Пользователь заполняет форму заказа.", "fill": "#ffffff" },
-    { "id": "check", "type": "decision", "x": 120, "y": 272, "w": 160, "h": 96, "angle": 0, "title": "Товар в наличии?", "description": "Проверяем остатки на складе.", "fill": "#ffffff" },
-    { "id": "reserve", "type": "process", "x": 400, "y": 284, "w": 168, "h": 72, "angle": 0, "title": "Резерв товара", "description": "Блокируем позиции на 15 минут.", "fill": "#e7f8ef" },
-    { "id": "refuse", "type": "display", "x": 112, "y": 440, "w": 176, "h": 76, "angle": 0, "title": "Отказ", "description": "Показываем, чего не хватает.", "fill": "#fde8e8" },
-    { "id": "pay", "type": "process", "x": 680, "y": 180, "w": 168, "h": 72, "angle": 0, "title": "Оплата", "description": "Создаём платёж и ждём подтверждения.", "fill": "#ffffff" },
-    { "id": "pack", "type": "subroutine", "x": 680, "y": 320, "w": 176, "h": 76, "angle": 0, "title": "Сборка заказа", "description": "Кладовщик комплектует посылку.", "fill": "#ffffff" },
-    { "id": "end", "type": "terminator", "x": 920, "y": 270, "w": 160, "h": 60, "angle": 0, "title": "Конец", "description": "", "fill": "#ffffff" },
-    { "id": "note", "type": "comment", "x": 400, "y": 60, "w": 200, "h": 64, "angle": 0, "title": "Комментарий", "description": "Ветка отказа возвращает пользователя в корзину.", "fill": "transparent" }
+    {
+      "id": "b_mxbsjp831ld202",
+      "type": "terminator",
+      "x": 114,
+      "y": 34,
+      "w": 156,
+      "h": 60,
+      "angle": 0,
+      "title": "Начало",
+      "description": "",
+      "fill": "#ffffff",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp83zef78k",
+      "type": "data",
+      "x": 106,
+      "y": 135,
+      "w": 172,
+      "h": 72,
+      "angle": 0,
+      "title": "Данные заказа",
+      "description": "Пользователь выбирает товары и адрес доставки.",
+      "fill": "#ffffff",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp837dntyd",
+      "type": "decision",
+      "x": 112,
+      "y": 260,
+      "w": 160,
+      "h": 96,
+      "angle": 0,
+      "title": "Склад в наличии?",
+      "description": "Проверяем остатки по каждому артикулу.",
+      "fill": "#ffffff",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp83cvmhj6",
+      "type": "display",
+      "x": 106,
+      "y": 425,
+      "w": 172,
+      "h": 76,
+      "angle": 0,
+      "title": "Сообщить об отказе",
+      "description": "Показываем, каких позиций не хватает.",
+      "fill": "#ffffff",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp83ang00w",
+      "type": "process",
+      "x": 490,
+      "y": 272,
+      "w": 168,
+      "h": 72,
+      "angle": 0,
+      "title": "Резерв товара",
+      "description": "Блокируем позиции на складе на 15 минут.",
+      "fill": "#ffffff",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp8345zupj",
+      "type": "process",
+      "x": 490,
+      "y": 34,
+      "w": 168,
+      "h": 72,
+      "angle": 0,
+      "title": "Оплата",
+      "description": "Создаём платёж и ждём подтверждения.",
+      "fill": "#ffffff",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp83nd6tzc",
+      "type": "subroutine",
+      "x": 1020,
+      "y": 32,
+      "w": 176,
+      "h": 76,
+      "angle": 0,
+      "title": "Сборка заказа",
+      "description": "Кладовщик комплектует посылку.",
+      "fill": "#ffffff",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp83xsjw8k",
+      "type": "terminator",
+      "x": 1030,
+      "y": 433,
+      "w": 156,
+      "h": 60,
+      "angle": 0,
+      "title": "Конец",
+      "description": "",
+      "fill": "#ffffff",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp837lranl",
+      "type": "comment",
+      "x": 280,
+      "y": 40,
+      "w": 200,
+      "h": 60,
+      "angle": 0,
+      "title": "Комментарий",
+      "description": "Ветка отказа возвращает пользователя в корзину.",
+      "fill": "transparent",
+      "stroke": "",
+      "fields": {}
+    },
+    {
+      "id": "b_mxbsjp83rc1ohr",
+      "type": "ct_mxbsjp83zqd5fw",
+      "x": 743,
+      "y": 11,
+      "w": 210,
+      "h": 118,
+      "angle": 0,
+      "title": "Оплата подтверждена?",
+      "description": "Ждём ответа банка",
+      "fill": "#fff4e5",
+      "stroke": "",
+      "fields": {
+        "f_mxbsjp83bk0xul": "Петров",
+        "f_mxbsjp837buojz": [
+          "o_mxbsjp83298zvy"
+        ],
+        "f_mxbsjp83cmkr2p": [
+          "o_mxbsjp83c5mhvl"
+        ]
+      }
+    }
   ],
   "edges": [
-    { "id": "e1", "from": "start", "to": "input", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "" },
-    { "id": "e2", "from": "input", "to": "check", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "" },
-    { "id": "e3", "from": "check", "to": "reserve", "fromSide": "e", "toSide": "w", "direction": "forward", "label": "да" },
-    { "id": "e4", "from": "check", "to": "refuse", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "нет" },
-    { "id": "e5", "from": "reserve", "to": "pay", "fromSide": "n", "toSide": "e", "direction": "forward", "label": "" },
-    { "id": "e6", "from": "pay", "to": "end", "fromSide": "e", "toSide": "n", "direction": "forward", "label": "" },
-    { "id": "e7", "from": "reserve", "to": "pack", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "" },
-    { "id": "e8", "from": "pack", "to": "end", "fromSide": "e", "toSide": "s", "direction": "forward", "label": "" },
-    { "id": "e9", "from": "refuse", "to": "end", "fromSide": "e", "toSide": "w", "direction": "forward", "label": "" },
-    { "id": "e10", "from": "note", "to": "check", "fromSide": "s", "toSide": "e", "direction": "none", "label": "" }
+    {
+      "id": "e_mxbsjp84uiwrb3",
+      "from": "b_mxbsjp831ld202",
+      "to": "b_mxbsjp83zef78k",
+      "fromSide": "s",
+      "toSide": "n",
+      "direction": "forward",
+      "label": ""
+    },
+    {
+      "id": "e_mxbsjp84hg5fdm",
+      "from": "b_mxbsjp83zef78k",
+      "to": "b_mxbsjp837dntyd",
+      "fromSide": "s",
+      "toSide": "n",
+      "direction": "forward",
+      "label": ""
+    },
+    {
+      "id": "e_mxbsjp84mv0env",
+      "from": "b_mxbsjp837dntyd",
+      "to": "b_mxbsjp83ang00w",
+      "fromSide": "e",
+      "toSide": "w",
+      "direction": "forward",
+      "label": "да"
+    },
+    {
+      "id": "e_mxbsjp843zz1fb",
+      "from": "b_mxbsjp837dntyd",
+      "to": "b_mxbsjp83cvmhj6",
+      "fromSide": "s",
+      "toSide": "n",
+      "direction": "forward",
+      "label": "нет"
+    },
+    {
+      "id": "e_mxbsjp84htlk44",
+      "from": "b_mxbsjp83rc1ohr",
+      "to": "b_mxbsjp83nd6tzc",
+      "fromSide": "e",
+      "toSide": "w",
+      "direction": "forward",
+      "label": ""
+    },
+    {
+      "id": "e_mxbsjp84c3duwu",
+      "from": "b_mxbsjp83cvmhj6",
+      "to": "b_mxbsjp83xsjw8k",
+      "fromSide": "e",
+      "toSide": "w",
+      "direction": "forward",
+      "label": ""
+    },
+    {
+      "id": "e_mxbsjp847z7tcv",
+      "from": "b_mxbsjp837lranl",
+      "to": "b_mxbsjp837dntyd",
+      "fromSide": "s",
+      "toSide": "e",
+      "direction": "none",
+      "label": ""
+    },
+    {
+      "id": "e_mxbslnnqeazdwu",
+      "from": "b_mxbsjp83ang00w",
+      "to": "b_mxbsjp8345zupj",
+      "fromSide": "n",
+      "toSide": "s",
+      "direction": "forward",
+      "label": ""
+    },
+    {
+      "id": "e_mxbsnqc0efj85p",
+      "from": "b_mxbsjp8345zupj",
+      "to": "b_mxbsjp83rc1ohr",
+      "fromSide": "e",
+      "toSide": "w",
+      "direction": "forward",
+      "label": ""
+    },
+    {
+      "id": "e_mxbso2sjg7j5pb",
+      "from": "b_mxbsjp83nd6tzc",
+      "to": "b_mxbsjp83xsjw8k",
+      "fromSide": "s",
+      "toSide": "n",
+      "direction": "forward",
+      "label": ""
+    }
   ]
 }

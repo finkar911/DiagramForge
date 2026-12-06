@@ -89,7 +89,7 @@ function buildPalette() {
         btn.type = 'button';
         btn.className = 'pal-item';
         btn.dataset.type = item.type;
-        btn.title = `${SHAPES[item.type].label} — перетащите на поле или нажмите ${item.hotkey}`;
+        btn.title = `${t(SHAPES[item.type].label)} — ${t('перетащите на поле или нажмите')} ${item.hotkey}`;
         btn.innerHTML = paletteIcon(item.type)
           + `<span class="pal-label">${SHAPES[item.type].label}</span>`
           + `<span class="kbd">${item.hotkey}</span>`;
@@ -141,9 +141,9 @@ function buildCustomTypesInto(wrap) {
     btn.type = 'button';
     btn.className = 'pal-item custom';
     btn.dataset.type = type.id;
-    btn.title = `${type.name} — перетащите на поле`;
+    btn.title = `${type.name} — ${t('перетащите на поле')}`;
     btn.innerHTML = customPaletteIcon(type)
-      + `<span class="pal-label">${esc(type.name)}</span>`;
+      + `<span class="pal-label" data-i18n-skip>${esc(type.name)}</span>`;
     btn.addEventListener('click', () => addBlockAtViewportCenter(type.id));
     makePaletteDraggable(btn, type.id);
     row.appendChild(btn);
@@ -196,14 +196,13 @@ function paletteActionIcon(kind) {
 /* ------------------------------------------------------------------ */
 
 /**
- * Builds a "Prefix: name" dialog title in the active language. Both parts are translated
- * separately, so the user's own field name is never looked up in the dictionary.
+ * Builds a "Prefix: name" dialog title in the active language. Only the prefix is translated:
+ * the name belongs to the user and must stay exactly as typed, even if it matches a
+ * dictionary entry.
  */
 function uiTitle(prefix, name) {
-  const separator = currentLang() === 'ru' ? ': ' : ': ';
   const translatedPrefix = typeof t === 'function' ? t(prefix) : prefix;
-  const label = typeof t === 'function' ? t(name) : name;
-  return translatedPrefix + separator + label;
+  return translatedPrefix + ': ' + name;
 }
 
 const attrsModal = document.getElementById('attrs-modal');
@@ -541,6 +540,7 @@ function buildCustomListEditor(block, def) {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'chip-option';
+      chip.dataset.i18nSkip = '';
       chip.title = templateTitle(def, template);
       chip.appendChild(document.createTextNode(template.name));
       chip.addEventListener('click', () => {
@@ -1337,8 +1337,19 @@ function renderSkillsList() {
 
   const hint = document.createElement('p');
   hint.className = 'skill-hint';
-  hint.innerHTML = 'Скиллы: <code>.opencode/skills/&lt;имя&gt;/SKILL.md</code>; справочник — куда удобно. '
-    + 'Агент, у которого есть скилл <code>diagram-reader</code>, сам попросит файл схемы и разберёт его.';
+  // Two sentences with inline <code>: translated one by one, because a text node split by an
+  // element can never match a whole-sentence dictionary key.
+  const line1 = document.createElement('span');
+  line1.className = 'skill-hint-line';
+  line1.innerHTML = t('Скиллы: <code>.opencode/skills/&lt;имя&gt;/SKILL.md</code>; справочник — куда удобно.');
+  line1.dataset.i18nSkip = '';
+  const line2 = document.createElement('span');
+  line2.className = 'skill-hint-line';
+  line2.innerHTML = t('Агент, у которого есть скилл <code>diagram-reader</code>, сам попросит файл схемы и разберёт его.');
+  line2.dataset.i18nSkip = '';
+  hint.appendChild(line1);
+  hint.appendChild(document.createTextNode(' '));
+  hint.appendChild(line2);
 
   frag.appendChild(bundle);
   frag.appendChild(hint);
@@ -1562,6 +1573,9 @@ function syncInspector() {
   if (single) {
     const b = blocks[0];
     const def = typeDefinition(b.type);
+    // A custom type name is user data, a built-in title is chrome; mark the chip accordingly.
+    if (def.custom) inspType.dataset.i18nSkip = '';
+    else delete inspType.dataset.i18nSkip;
     inspType.textContent = def.custom ? def.custom.name : (TYPE_TITLES[b.type] || b.type);
     inspId.textContent = b.id;
     if (document.activeElement !== inspTitle) inspTitle.value = b.title;
@@ -1581,6 +1595,7 @@ function syncInspector() {
     custom.value = normalizeHex(b.stroke) || normalizeHex(blockStroke(b)) || '#2f3b47';
     buildInspectorFields(b);
   } else if (blocks.length > 1) {
+    delete inspType.dataset.i18nSkip;
     inspType.textContent = `Выбрано блоков: ${blocks.length}`;
     inspId.textContent = '';
     inspTitle.value = '';
@@ -1641,7 +1656,7 @@ function buildInspectorFields(block) {
 
     const tag = document.createElement('span');
     tag.className = 'cf-tag';
-    tag.textContent = FIELD_KINDS[fieldKind(def)].label;
+    tag.textContent = typeof t === 'function' ? t(FIELD_KINDS[fieldKind(def)].label) : FIELD_KINDS[fieldKind(def)].label;
     head.appendChild(tag);
 
     head.appendChild(fieldVisibilityToggle(block, def));
@@ -1801,6 +1816,8 @@ function listPicker(block, def, cls) {
     btn.type = 'button';
     btn.className = 'chip-option' + (value.includes(option.id) ? ' active' : '');
     btn.dataset.option = option.id;
+    // Option labels are user data, same as field names.
+    btn.dataset.i18nSkip = '';
     if (option.image) {
       const img = document.createElement('img');
       img.src = option.image;
@@ -1875,6 +1892,8 @@ function recipeLine(block, def, row, index) {
   line.className = 'recipe-line';
 
   const select = document.createElement('select');
+  // Option names in a <select> are user data too.
+  select.dataset.i18nSkip = '';
   def.options.forEach(option => {
     const opt = document.createElement('option');
     opt.value = option.id;
@@ -1984,7 +2003,7 @@ function setFieldHint(blocks) {
     return;
   }
   const def = typeDefinition(types[0]);
-  hint.textContent = `Поля и их видимость ниже общие для всех блоков типа «${def.label}».`;
+  hint.textContent = `Поля и их видимость ниже общие для всех блоков типа «${t(def.label)}».`;
 }
 
 /** New field definition for the selected block's type; every such block gets the input. */
@@ -2008,7 +2027,7 @@ function addFieldFromInspector() {
   kindSelect.value = 'text';
   commitChange();
   renderInspectorFields(block, def.id);
-  setStatus(`Поле «${name}» (${FIELD_KINDS[def.kind].label}) добавлено`, 2000);
+  setStatus(`Поле «${name}» (${t(FIELD_KINDS[def.kind].label)}) добавлено`, 2000);
   saveToLocalStorage();
   if (def.kind === 'list-custom') openAttrsDialog(def.id);
   else if (FIELD_KINDS[def.kind].options) openOptionsDialog(def.id);
@@ -2184,11 +2203,13 @@ let statusTimer = 0;
 function setStatus(text, ms) {
   const el = document.getElementById('status-hint');
   if (!el) return;
-  el.textContent = text;
+  // Messages are built by code, often around a translated label: look them up here so they
+  // never depend on the MutationObserver tick.
+  el.textContent = typeof t === 'function' ? t(text) : text;
   if (statusTimer) clearTimeout(statusTimer);
   if (ms) {
     statusTimer = setTimeout(() => {
-      el.textContent = 'Готово';
+      el.textContent = typeof t === 'function' ? t('Готово') : 'Готово';
       statusTimer = 0;
     }, ms);
   }
@@ -2246,7 +2267,7 @@ function toast(message, isError) {
   }
   const el = document.createElement('div');
   el.className = 'toast' + (isError ? ' error' : '');
-  el.textContent = message;
+  el.textContent = typeof t === 'function' ? t(message) : message;
   wrap.appendChild(el);
   setTimeout(() => el.remove(), 3200);
 }
@@ -2400,83 +2421,20 @@ function loadViewFromLocalStorage() {
 /* demo layout + boot                                                 */
 /* ------------------------------------------------------------------ */
 
-function demoDiagram() {
-  doc.state.name = 'Пример: оформление заказа';
-  const start = addBlock('terminator', 120, 40, { title: 'Начало', description: '' });
-  const input = addBlock('data', 108, 140, {
-    title: 'Данные заказа',
-    description: 'Пользователь выбирает товары и адрес доставки.'
-  });
-  const check = addBlock('decision', 112, 260, {
-    title: 'Склад в наличии?',
-    description: 'Проверяем остатки по каждому артикулу.'
-  });
-  const reject = addBlock('display', 112, 424, {
-    title: 'Сообщить об отказе',
-    description: 'Показываем, каких позиций не хватает.'
-  });
-  const reserve = addBlock('process', 400, 272, {
-    title: 'Резерв товара',
-    description: 'Блокируем позиции на складе на 15 минут.'
-  });
-  const pay = addBlock('process', 660, 160, {
-    title: 'Оплата',
-    description: 'Создаём платёж и ждём подтверждения.'
-  });
-  const sub = addBlock('subroutine', 660, 300, {
-    title: 'Сборка заказа',
-    description: 'Кладовщик комплектует посылку.'
-  });
-  const finish = addBlock('terminator', 900, 250, { title: 'Конец', description: '' });
-  const note = addBlock('comment', 400, 60, {
-    title: 'Комментарий',
-    description: 'Ветка отказа возвращает пользователя в корзину.'
-  });
-  note.fill = 'transparent';
-
-  // one custom type and its fields, so every field kind is visible on first run
-  const customId = uid('ct');
-  doc.state.blockTypes.push({
-    id: customId,
-    name: 'Проверка оплаты',
-    shape: 'subroutine',
-    fill: '#fff4e5',
-    stroke: '#f79009',
-    w: 210,
-    h: 118
-  });
-  const ownerDef = addFieldDef(customId, 'Ответственный', 'text', true);
-  const methodDef = addFieldDef(customId, 'Способ', 'list', true);
-  addFieldOption(methodDef, 'Карта');
-  addFieldOption(methodDef, 'СБП');
-  addFieldOption(methodDef, 'Наличные');
-  const flagDef = addFieldDef(customId, 'Метки', 'list-image', true);
-  addFieldOption(flagDef, 'Срочно', '');
-  addFieldOption(flagDef, 'Повтор', '');
-  const check2 = addBlock(customId, 400, 440, {
-    title: 'Оплата подтверждена?',
-    description: 'Ждём ответа банка'
-  });
-  setFieldValue(check2, ownerDef.id, 'Петров');
-  setFieldValue(check2, methodDef.id, [methodDef.options[0].id]);
-  setFieldValue(check2, flagDef.id, [flagDef.options[0].id]);
-
-  addEdge(start.id, input.id, 's', 'n');
-  addEdge(input.id, check.id, 's', 'n');
-  addEdge(check.id, reserve.id, 'e', 'w');
-  addEdge(check.id, reject.id, 's', 'n');
-  addEdge(reserve.id, pay.id, 'n', 'e');
-  addEdge(pay.id, finish.id, 'e', 'n');
-  addEdge(reserve.id, check2.id, 's', 'n');
-  addEdge(check2.id, sub.id, 'e', 'w');
-  addEdge(sub.id, finish.id, 'e', 's');
-  addEdge(reject.id, finish.id, 'e', 'w');
-  addEdge(note.id, check.id, 's', 'e').direction = 'none';
-
-  const yes = doc.state.edges.find(e => e.from === check.id && e.to === reserve.id);
-  if (yes) yes.label = 'да';
-  const no = doc.state.edges.find(e => e.from === check.id && e.to === reject.id);
-  if (no) no.label = 'нет';
+/**
+ * The start diagram is generated from example.md (see tools/build-demo.js), so the shipped
+ * example and the first screen are always the same document.
+ */
+function loadDemoDocument() {
+  try {
+    if (typeof DEMO_DOCUMENT !== 'undefined' && DEMO_DOCUMENT) {
+      loadDocument(JSON.parse(JSON.stringify(DEMO_DOCUMENT)));
+      return;
+    }
+  } catch (err) {
+    /* a broken generated file must not block the editor */
+  }
+  doc.state = createEmptyDocument();
 }
 
 function boot() {
@@ -2496,7 +2454,7 @@ function boot() {
   bindAttrsDialog();
 
   const restored = loadFromLocalStorage();
-  if (!restored) demoDiagram();
+  if (!restored) loadDemoDocument();
 
   nameInput.value = doc.state.name;
   view.zoom = clamp(doc.state.view.zoom || 1, 0.2, 3);
@@ -2512,11 +2470,8 @@ function boot() {
   startAutosave();
   if (restored && doc.savedAt) updateAutosaveStatus(doc.savedAt);
   if (!restored) {
-    view.zoom = 1;
-    layoutWorld();
-    scrollEl.scrollLeft = 0;
-    scrollEl.scrollTop = 0;
-    updateZoomLabel();
+    // First run: frame the whole example, otherwise its right half is off-screen.
+    zoomToFit();
     toast('Открыта демо-схема. Своя схема — кнопка «Новая».', false);
     setStatus('Готово', 0);
   } else {

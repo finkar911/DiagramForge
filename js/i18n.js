@@ -39,9 +39,50 @@ function dictionary() {
   return typeof EN !== 'undefined' ? EN : {};
 }
 
+/**
+ * Dictionary keys that describe runtime-built chrome, e.g.
+ * "Добавлено: ${typeDefinition(type).label}". The source expression only shows which value
+ * goes there, so each `${...}` becomes one capture group and the English side is filled from
+ * the captured values in order. Keys whose literal part is too short to be specific enough
+ * ("${name}: ${value}") are ignored: they would match user data.
+ */
+let templateTable = null;
+
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function templates() {
+  if (templateTable) return templateTable;
+  const table = dictionary();
+  templateTable = [];
+  Object.keys(table).forEach(key => {
+    if (key.indexOf('${') < 0) return;
+    const parts = key.split(/\$\{[^}]*\}/);
+    if (parts.join('').trim().length < 6) return;
+    const source = parts.map(escapeRegExp).join('(.+?)');
+    templateTable.push({
+      re: new RegExp('^' + source + '$'),
+      value: table[key]
+    });
+  });
+  return templateTable;
+}
+
+function fillTemplate(value, captures) {
+  let index = 0;
+  return value.replace(/\$\{[^}]*\}/g, () => (index < captures.length ? captures[index++] : ''));
+}
+
 function lookup(text) {
   const table = dictionary();
-  return table[text] !== undefined ? table[text] : null;
+  if (table[text] !== undefined) return table[text];
+  const table2 = templates();
+  for (let i = 0; i < table2.length; i++) {
+    const match = table2[i].re.exec(text);
+    if (match) return fillTemplate(table2[i].value, match.slice(1));
+  }
+  return null;
 }
 
 function readStoredLang() {

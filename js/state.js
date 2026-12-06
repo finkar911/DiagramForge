@@ -213,16 +213,25 @@ function isFieldEmpty(value) {
   return !value;
 }
 
+/** Human-readable value for tooltips: list ids become option names, never raw ids. */
 function fieldValue(block, defId) {
   const def = doc.state.fieldDefs.find(f => f.id === defId);
   if (!def) return '';
   const value = fieldRawValue(block, def);
   if (!Array.isArray(value)) return value;
+  const kind = fieldKind(def);
   return value.map(v => {
-    if (typeof v !== 'object') return v;
-    if (v.option !== undefined) return `${v.option}:${v.qty}`;
+    if (typeof v !== 'object') {
+      const option = kind === 'list' || kind === 'list-image' ? optionById(def, v) : null;
+      return option ? option.name : v;
+    }
+    if (v.option !== undefined) {
+      const option = optionById(def, v.option);
+      const label = option ? option.name : v.option;
+      return v.qty ? `${label} × ${v.qty}` : label;
+    }
     return Object.values(v.values || {}).filter(Boolean).join(' · ');
-  }).join(', ');
+  }).filter(Boolean).join(', ');
 }
 
 /** Stores a value in the canonical shape for the field kind; empty values are dropped. */

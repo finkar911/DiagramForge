@@ -124,6 +124,8 @@ function buildNode(block) {
   const el = document.createElement('div');
   el.className = 'node' + (selected ? ' selected' : '') + (isComment ? ' comment' : '');
   el.dataset.id = block.id;
+  // Everything a block shows is user data: the i18n pass must not touch its text or tooltip.
+  el.dataset.i18nSkip = '';
   el.style.width = block.w + 'px';
   el.style.height = block.h + 'px';
   el.style.transform = `translate(${block.x}px, ${block.y}px) rotate(${block.angle || 0}deg)`;
@@ -153,8 +155,6 @@ function buildNode(block) {
   const ink = def.shape.ink(block.w, block.h);
   const text = document.createElement('div');
   text.className = 'node-text';
-  // Block content is user data: never machine-translated by the i18n DOM pass.
-  text.dataset.i18nSkip = '';
   text.style.left = ink.x + 'px';
   text.style.top = ink.y + 'px';
   text.style.width = ink.w + 'px';
@@ -445,7 +445,7 @@ function renderEdges() {
     if (!g) return '';
     const selected = doc.selection.edgeId === edge.id;
     const cls = selected ? 'edge-line selected' : 'edge-line';
-    let out = `<g data-edge="${esc(edge.id)}">`
+    let out = `<g data-edge="${esc(edge.id)}" data-i18n-skip>`
       + `<path class="edge-hit" d="${g.path}" data-role="edge-hit" data-id="${esc(edge.id)}"></path>`
       + `<path class="${cls}" d="${g.path}"${edgeMarkers(edge, selected)}></path>`;
     if (edge.label) {
