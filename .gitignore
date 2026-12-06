@@ -1,0 +1,25 @@
+# Editor and OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+PUBLISHING.md
+
+# Editors
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Local drafts and exports
+*.local.json
+*.local.md
+*.tmp
+*.log
+
+# Node helpers (npx serve and friends)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# OS-generated screenshots or scratch copies
+docs/scratch/

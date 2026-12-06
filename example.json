@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Пример схемы",
+  "view": { "zoom": 1, "scrollX": 0, "scrollY": 0 },
+  "blocks": [
+    { "id": "start", "type": "terminator", "x": 120, "y": 40, "w": 160, "h": 60, "angle": 0, "title": "Начало", "description": "", "fill": "#ffffff" },
+    { "id": "input", "type": "data", "x": 116, "y": 150, "w": 168, "h": 72, "angle": 0, "title": "Ввод данных", "description": "Пользователь заполняет форму заказа.", "fill": "#ffffff" },
+    { "id": "check", "type": "decision", "x": 120, "y": 272, "w": 160, "h": 96, "angle": 0, "title": "Товар в наличии?", "description": "Проверяем остатки на складе.", "fill": "#ffffff" },
+    { "id": "reserve", "type": "process", "x": 400, "y": 284, "w": 168, "h": 72, "angle": 0, "title": "Резерв товара", "description": "Блокируем позиции на 15 минут.", "fill": "#e7f8ef" },
+    { "id": "refuse", "type": "display", "x": 112, "y": 440, "w": 176, "h": 76, "angle": 0, "title": "Отказ", "description": "Показываем, чего не хватает.", "fill": "#fde8e8" },
+    { "id": "pay", "type": "process", "x": 680, "y": 180, "w": 168, "h": 72, "angle": 0, "title": "Оплата", "description": "Создаём платёж и ждём подтверждения.", "fill": "#ffffff" },
+    { "id": "pack", "type": "subroutine", "x": 680, "y": 320, "w": 176, "h": 76, "angle": 0, "title": "Сборка заказа", "description": "Кладовщик комплектует посылку.", "fill": "#ffffff" },
+    { "id": "end", "type": "terminator", "x": 920, "y": 270, "w": 160, "h": 60, "angle": 0, "title": "Конец", "description": "", "fill": "#ffffff" },
+    { "id": "note", "type": "comment", "x": 400, "y": 60, "w": 200, "h": 64, "angle": 0, "title": "Комментарий", "description": "Ветка отказа возвращает пользователя в корзину.", "fill": "transparent" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "start", "to": "input", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "" },
+    { "id": "e2", "from": "input", "to": "check", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "" },
+    { "id": "e3", "from": "check", "to": "reserve", "fromSide": "e", "toSide": "w", "direction": "forward", "label": "да" },
+    { "id": "e4", "from": "check", "to": "refuse", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "нет" },
+    { "id": "e5", "from": "reserve", "to": "pay", "fromSide": "n", "toSide": "e", "direction": "forward", "label": "" },
+    { "id": "e6", "from": "pay", "to": "end", "fromSide": "e", "toSide": "n", "direction": "forward", "label": "" },
+    { "id": "e7", "from": "reserve", "to": "pack", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "" },
+    { "id": "e8", "from": "pack", "to": "end", "fromSide": "e", "toSide": "s", "direction": "forward", "label": "" },
+    { "id": "e9", "from": "refuse", "to": "end", "fromSide": "e", "toSide": "w", "direction": "forward", "label": "" },
+    { "id": "e10", "from": "note", "to": "check", "fromSide": "s", "toSide": "e", "direction": "none", "label": "" }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "version": 3,
+  "name": "Свои блоки: проверка",
+  "view": { "zoom": 1, "scrollX": 0, "scrollY": 0 },
+  "blockTypes": [
+    {
+      "id": "ct_payment",
+      "name": "Проверка оплаты",
+      "shape": "subroutine",
+      "fill": "#fff4e5",
+      "stroke": "#f79009",
+      "w": 210,
+      "h": 118
+    },
+    {
+      "id": "ct_store",
+      "name": "Хранилище",
+      "shape": "display",
+      "fill": "#e3f0ff",
+      "stroke": "#2e90fa",
+      "w": 190,
+      "h": 92
+    }
+  ],
+  "fieldDefs": [
+    {
+      "id": "f_owner",
+      "type": "ct_payment",
+      "name": "Ответственный",
+      "kind": "text",
+      "multi": true,
+      "options": []
+    },
+    {
+      "id": "f_method",
+      "type": "ct_payment",
+      "name": "Способ",
+      "kind": "list",
+      "multi": true,
+      "options": [
+        { "id": "o_card", "name": "Карта", "image": "" },
+        { "id": "o_sbp", "name": "СБП", "image": "" },
+        { "id": "o_cash", "name": "Наличные", "image": "" }
+      ]
+    },
+    {
+      "id": "f_flags",
+      "type": "ct_payment",
+      "name": "Метки",
+      "kind": "list-image",
+      "multi": true,
+      "options": [
+        { "id": "o_urgent", "name": "Срочно", "image": "" },
+        { "id": "o_repeat", "name": "Повтор", "image": "" }
+      ]
+    },
+    {
+      "id": "f_cap",
+      "type": "ct_store",
+      "name": "Ёмкость",
+      "kind": "text",
+      "multi": true,
+      "options": []
+    },
+    {
+      "id": "f_stock",
+      "type": "ct_store",
+      "name": "Содержимое",
+      "kind": "list-image-qty",
+      "multi": true,
+      "options": [
+        { "id": "o_wood", "name": "Дерево", "image": "" },
+        { "id": "o_stone", "name": "Камень", "image": "" },
+        { "id": "o_iron", "name": "Железо", "image": "" }
+      ],
+      "attrs": []
+    },
+    {
+      "id": "f_spec",
+      "type": "ct_store",
+      "name": "Характеристики",
+      "kind": "list-custom",
+      "multi": true,
+      "options": [
+        {
+          "id": "t_height",
+          "name": "Высота",
+          "image": "",
+          "values": { "a_label": "Высота", "a_value": "2 м", "a_qty": "1" }
+        },
+        {
+          "id": "t_width",
+          "name": "Ширина",
+          "image": "",
+          "values": { "a_label": "Ширина", "a_value": "1.2 м", "a_qty": "1" }
+        }
+      ],
+      "attrs": [
+        { "id": "a_label", "name": "Параметр", "type": "text", "editable": true, "default": "" },
+        { "id": "a_value", "name": "Значение", "type": "text", "editable": true, "default": "" },
+        { "id": "a_qty", "name": "Кол-во", "type": "number", "editable": true, "default": "1" },
+        { "id": "a_price", "name": "Цена", "type": "number", "editable": false, "default": "0" },
+        { "id": "a_pic", "name": "Фото", "type": "image", "editable": true, "default": "" }
+      ]
+    }
+  ],
+  "fieldDisplay": {
+    "ct_store": { "f_cap": false }
+  },
+  "blocks": [
+    {
+      "id": "start", "type": "terminator", "x": 120, "y": 40, "w": 160, "h": 60,
+      "angle": 0, "title": "Начало", "description": "",
+      "fill": "#ffffff", "stroke": "", "fields": {}
+    },
+    {
+      "id": "check", "type": "ct_payment", "x": 110, "y": 150, "w": 210, "h": 118,
+      "angle": 0, "title": "Оплата прошла?", "description": "Ждём подтверждения банка",
+      "fill": "#fff4e5", "stroke": "",
+      "fields": {
+        "f_owner": "Петров",
+        "f_method": ["o_card", "o_sbp"],
+        "f_flags": ["o_urgent"]
+      }
+    },
+    {
+      "id": "store", "type": "ct_store", "x": 420, "y": 160, "w": 190, "h": 92,
+      "angle": 0, "title": "Склад", "description": "Резервируем заказ",
+      "fill": "#e3f0ff", "stroke": "#7a5af8",
+      "fields": {
+        "f_stock": [
+          { "option": "o_wood", "qty": "64" },
+          { "option": "o_stone", "qty": "32" },
+          { "option": "o_iron", "qty": "8" }
+        ],
+        "f_spec": [
+          { "id": "r1", "values": { "a_label": "Высота", "a_value": "2 м", "a_qty": "1", "a_price": "0" } }
+        ]
+      }
+    },
+    {
+      "id": "end", "type": "process", "x": 700, "y": 170, "w": 168, "h": 72,
+      "angle": 0, "title": "Готово", "description": "Заказ собран",
+      "fill": "#e7f8ef", "stroke": "", "fields": {}
+    }
+  ],
+  "edges": [
+    { "id": "e1", "from": "start", "to": "check", "fromSide": "s", "toSide": "n", "direction": "forward", "label": "" },
+    { "id": "e2", "from": "check", "to": "store", "fromSide": "e", "toSide": "w", "direction": "forward", "label": "да" },
+    { "id": "e3", "from": "check", "to": "end", "fromSide": "s", "toSide": "w", "direction": "forward", "label": "нет" },
+    { "id": "e4", "from": "store", "to": "end", "fromSide": "e", "toSide": "w", "direction": "forward", "label": "" }
+  ]
+}
