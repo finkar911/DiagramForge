@@ -22,6 +22,18 @@ trees, quest flows and factory chains — structures that need more than a title
 
 ## Features
 
+### Languages
+
+The UI ships in English and Russian with a switch in the top bar (`ENG` / `RU`). English is
+the default; the choice is remembered in `localStorage`. Only the chrome is translated —
+block titles, descriptions, field values, custom type names and option labels stay exactly
+as you typed them, in either language.
+
+- Translation runs over rendered text nodes and `title` / `placeholder` / `aria-label`
+  attributes, and a `MutationObserver` covers dynamically created dialogs.
+- Subtrees marked `data-i18n-skip` are never touched; that is how user data is protected.
+- To add a language, copy `js/i18n-en.js` and register it in `js/i18n.js`.
+
 ### Canvas
 
 - Infinite grid canvas that grows with the diagram; wheel to scroll, `Ctrl` + wheel to
@@ -175,6 +187,8 @@ Legacy notes:
 ```text
 index.html            app shell
 styles.css            all styles
+js/i18n.js            language switch, DOM translation, persistence
+js/i18n-en.js         English dictionary (Russian source strings are the keys)
 js/shapes.js          shape geometry + palette definition
 js/state.js           document model, field kinds, history, autosave
 js/render.js          canvas rendering (SVG shapes, ports, edges)

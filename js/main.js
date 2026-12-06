@@ -195,6 +195,17 @@ function paletteActionIcon(kind) {
 /* custom list columns dialog                                         */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Builds a "Prefix: name" dialog title in the active language. Both parts are translated
+ * separately, so the user's own field name is never looked up in the dictionary.
+ */
+function uiTitle(prefix, name) {
+  const separator = currentLang() === 'ru' ? ': ' : ': ';
+  const translatedPrefix = typeof t === 'function' ? t(prefix) : prefix;
+  const label = typeof t === 'function' ? t(name) : name;
+  return translatedPrefix + separator + label;
+}
+
 const attrsModal = document.getElementById('attrs-modal');
 const attrsState = { defId: null };
 
@@ -202,11 +213,12 @@ function openAttrsDialog(defId) {
   const def = doc.state.fieldDefs.find(f => f.id === defId);
   if (!def) return;
   attrsState.defId = defId;
-  document.getElementById('attrs-modal-title').textContent = `Свой список: ${def.name}`;
+  document.getElementById('attrs-modal-title').textContent = uiTitle('Свой список', def.name);
   document.getElementById('attr-name').value = '';
   document.getElementById('attr-type').value = 'text';
   renderAttrList();
   attrsModal.hidden = false;
+  translateDocument();
   document.getElementById('attr-name').focus();
 }
 
@@ -389,13 +401,14 @@ function openTemplatesDialog(defId) {
   optionsState.image = '';
   optionNameInput.value = '';
   setOptionPreview('');
-  document.getElementById('options-modal-title').textContent = `Шаблоны: ${def.name}`;
+  document.getElementById('options-modal-title').textContent = uiTitle('Шаблоны', def.name);
   document.getElementById('options-intro').textContent =
     'Сохранённые наборы значений колонок. Такой шаблон добавляется одной кнопкой и подставляет все свои значения.';
   document.getElementById('multi-row').hidden = true;
   document.getElementById('option-add').hidden = true;
   renderTemplateList(def);
   optionsModal.hidden = false;
+  translateDocument();
 }
 
 function renderTemplateList(def) {
@@ -435,6 +448,7 @@ function renderTemplateList(def) {
 
     const summary = document.createElement('span');
     summary.className = 'template-summary';
+    summary.dataset.i18nSkip = '';
     summary.textContent = templateTitle(def, template);
     row.appendChild(summary);
 
@@ -814,6 +828,7 @@ function openTypeDialog(typeId) {
   buildShapePicker();
   renderTypePreview();
   typeModal.hidden = false;
+  translateDocument();
   typeNameInput.focus();
   typeNameInput.select();
 }
@@ -1021,7 +1036,7 @@ function openOptionsDialog(defId) {
   optionsState.image = '';
   optionNameInput.value = '';
   setOptionPreview('');
-  document.getElementById('options-modal-title').textContent = `Варианты: ${def.name}`;
+  document.getElementById('options-modal-title').textContent = uiTitle('Варианты', def.name);
   document.getElementById('options-intro').textContent = 'Пункты, из которых пользователь выбирает значения. Картинка нужна для полей «Список с картинками».';
   const multi = document.getElementById('option-multi');
   multi.checked = def.multi !== false;
@@ -1029,6 +1044,7 @@ function openOptionsDialog(defId) {
   document.getElementById('option-add').hidden = false;
   renderOptionList();
   optionsModal.hidden = false;
+  translateDocument();
   optionNameInput.focus();
 }
 
@@ -1260,6 +1276,7 @@ const skillsListEl = document.getElementById('skills-list');
 function openSkillsDialog() {
   renderSkillsList();
   skillsModal.hidden = false;
+  translateDocument();
 }
 
 function closeSkillsDialog() {
@@ -1616,6 +1633,8 @@ function buildInspectorFields(block) {
 
     const name = document.createElement('span');
     name.className = 'cf-name';
+    // Field names are user data, not UI copy.
+    name.dataset.i18nSkip = '';
     name.textContent = def.name;
     name.title = def.name;
     head.appendChild(name);
@@ -2178,8 +2197,14 @@ function setStatus(text, ms) {
 function updateStatusBar() {
   const left = document.getElementById('status-left');
   if (!left) return;
-  let text = `Блоков: ${doc.state.blocks.length} · Связей: ${doc.state.edges.length}`;
-  if (doc.dirty) text += ' · изменено';
+  const blocks = doc.state.blocks.length;
+  const links = doc.state.edges.length;
+  // Set as a skipped subtree: this text is built by code and must not be re-translated.
+  left.dataset.i18nSkip = '';
+  let text = currentLang() === 'ru'
+    ? `Блоков: ${blocks} · Связей: ${links}`
+    : `Blocks: ${blocks} · Links: ${links}`;
+  if (doc.dirty) text += currentLang() === 'ru' ? ' · изменено' : ' · modified';
   left.textContent = text;
 }
 
@@ -2455,6 +2480,12 @@ function demoDiagram() {
 }
 
 function boot() {
+  // Language first: the rest of the boot paints text that the observer would otherwise
+  // translate twice. Default is English, the choice survives reloads.
+  setLang(readStoredLang() || DEFAULT_LANG, { render: false });
+  bindLanguageSwitch();
+  startObserver();
+
   buildPalette();
   buildSwatches();
   bindInspector();
@@ -2491,6 +2522,18 @@ function boot() {
   } else {
     setStatus('Готово', 0);
   }
+  translateDocument();
+}
+
+/** Rebuilds every generated piece of UI in the active language. */
+function onLanguageChanged() {
+  buildPalette();
+  buildSwatches();
+  renderAll();
+  syncInspector();
+  updateStatusBar();
+  updateZoomLabel();
+  updateAutosaveStatus(doc.savedAt);
 }
 
 boot();

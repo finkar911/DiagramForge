@@ -153,6 +153,8 @@ function buildNode(block) {
   const ink = def.shape.ink(block.w, block.h);
   const text = document.createElement('div');
   text.className = 'node-text';
+  // Block content is user data: never machine-translated by the i18n DOM pass.
+  text.dataset.i18nSkip = '';
   text.style.left = ink.x + 'px';
   text.style.top = ink.y + 'px';
   text.style.width = ink.w + 'px';

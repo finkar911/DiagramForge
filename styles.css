@@ -96,6 +96,31 @@ body {
 .btn.wide { width: 100%; }
 .btn:disabled { opacity: .4; cursor: default; }
 
+/* ---------- language switch ---------- */
+.lang-switch {
+  display: flex;
+  margin-left: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.lang-btn {
+  padding: 5px 9px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #7a8794;
+  cursor: pointer;
+}
+.lang-btn + .lang-btn { border-left: 1px solid var(--line); }
+.lang-btn:hover { background: #f3f6f9; color: var(--text); }
+.lang-btn.active { background: var(--accent); color: #fff; }
+.lang-btn.active:hover { background: var(--accent); color: #fff; }
+
 /* ---------- palette ---------- */
 .palette {
   grid-area: pal;

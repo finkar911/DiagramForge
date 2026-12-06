@@ -30,6 +30,10 @@
     <button id="btn-new" class="btn ghost" title="Очистить поле">Новая</button>
     <input type="file" id="file-input" accept=".json,.md,.markdown,.txt" hidden />
   </div>
+  <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">ENG</button>
+    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+  </div>
 </header>
 
 <aside class="palette" id="palette" aria-label="Блоки"></aside>
@@ -58,9 +62,9 @@
     <h2>Инспектор</h2>
     <p>Выберите блок, чтобы изменить заголовок и описание.</p>
     <ul class="tips">
-      <li><b>Перетащите</b> блок по полю, маркеры меняют размер, круг сверху — поворот.</li>
-      <li><b>Точки на гранях</b> — потяните, чтобы создать связь.</li>
-      <li><b>Колесо</b> — прокрутка, <b>Ctrl + колесо</b> — масштаб, <b>пробел + мышь</b> — панорама.</li>
+      <li><b>Перетащите</b><span> блок по полю, маркеры меняют размер, круг сверху — поворот.</span></li>
+      <li><b>Точки на гранях</b><span> — потяните, чтобы создать связь.</span></li>
+      <li><b>Колесо</b><span> — прокрутка, </span><b>Ctrl + колесо</b><span> — масштаб, </span><b>пробел + мышь</b><span> — панорама.</span></li>
     </ul>
   </div>
 
@@ -202,11 +206,7 @@
       <h2 id="skills-modal-title">Скиллы для агентов</h2>
       <button type="button" class="icon-btn" id="skills-modal-close" title="Закрыть">✕</button>
     </div>
-    <p class="skill-intro">
-      Готовые инструкции, по которым агент читает выгрузки этого редактора: свои блоки — это
-      структуры, их характеристики — дополнительные поля. Скачайте файлы и положите их
-      в <code>.opencode/skills/</code>.
-    </p>
+    <p class="skill-intro">Готовые инструкции, по которым агент читает выгрузки этого редактора: свои блоки — это структуры, их характеристики — дополнительные поля. Скачайте файлы и положите их в <code>.opencode/skills/</code>.</p>
     <div class="skills-list" id="skills-list"></div>
     <div class="modal-actions">
       <button type="button" class="btn" id="skills-close">Закрыть</button>
@@ -248,10 +248,7 @@
       <h2 id="attrs-modal-title">Свой список</h2>
       <button type="button" class="icon-btn" id="attrs-modal-close" title="Закрыть">✕</button>
     </div>
-    <p class="skill-intro" id="attrs-intro">
-      Колонки строки. «Ред.» — можно ли менять значение у блока, «По умолчанию» —
-      значение для новой строки.
-    </p>
+    <p class="skill-intro" id="attrs-intro">Колонки строки. «Ред.» — можно ли менять значение у блока, «По умолчанию» — значение для новой строки.</p>
     <div class="attr-add">
       <input id="attr-name" type="text" placeholder="Название колонки" />
       <select id="attr-type" title="Тип колонки">
@@ -269,6 +266,8 @@
   </div>
 </div>
 
+<script src="js/i18n-en.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/shapes.js"></script>
 <script src="js/skills-embedded.js"></script>
 <script src="js/state.js"></script>
