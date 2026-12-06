@@ -1,111 +1,111 @@
-﻿# Пример: оформление заказа
+﻿# Sample: order processing
 
-_Экспорт DiagramForge. Блок ниже `diagram-json` хранит полное состояние схемы:
+_DiagramForge export. The `diagram-json` block below stores the full state of the diagram:
 position, size, rotation, descriptions, custom block types, extra fields and links.
 Load it back to edit._
 
-## Свои блоки
+## Custom blocks
 
-| Название | Форма | Заливка | Окантовка | Ш | В |
+| Name | Shape | Fill | Border | W | H |
 | --- | --- | --- | --- | --- | --- |
-| Проверка оплаты | Подпрограмма | #fff4e5 | #f79009 | 210 | 118 |
+| Payment check | Subroutine | #fff4e5 | #f79009 | 210 | 118 |
 
-## Поля
+## Fields
 
-| Поле | Тип блока | Вид | Несколько | Вариантов | На блоке |
+| Field | Block type | Kind | Multiple | Options | On the block |
 | --- | --- | --- | --- | --- | --- |
-| Ответственный | Проверка оплаты | Текст | — | 0 | да |
-| Способ | Проверка оплаты | Список | да | 3 | да |
-| Метки | Проверка оплаты | Список с картинками | да | 2 | да |
+| Owner | Payment check | Text | — | 0 | yes |
+| Method | Payment check | List | yes | 3 | yes |
+| Flags | Payment check | List with pictures | yes | 2 | yes |
 
-## Блоки
+## Blocks
 
-| # | Тип | Заголовок | Описание | X | Y | Ш | В | Угол |
+| # | Type | Title | Description | X | Y | W | H | Angle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Начало / конец | Начало |  | 114 | 34 | 156 | 60 | 0° |
-| 2 | Ввод / вывод | Данные заказа | Пользователь выбирает товары и адрес доставки. | 106 | 135 | 172 | 72 | 0° |
-| 3 | Условие | Склад в наличии? | Проверяем остатки по каждому артикулу. | 112 | 260 | 160 | 96 | 0° |
-| 4 | Дисплей | Сообщить об отказе | Показываем, каких позиций не хватает. | 106 | 425 | 172 | 76 | 0° |
-| 5 | Блок | Резерв товара | Блокируем позиции на складе на 15 минут. | 490 | 272 | 168 | 72 | 0° |
-| 6 | Блок | Оплата | Создаём платёж и ждём подтверждения. | 490 | 34 | 168 | 72 | 0° |
-| 7 | Подпрограмма | Сборка заказа | Кладовщик комплектует посылку. | 1020 | 32 | 176 | 76 | 0° |
-| 8 | Начало / конец | Конец |  | 1030 | 433 | 156 | 60 | 0° |
-| 9 | Текст / комментарий | Комментарий | Ветка отказа возвращает пользователя в корзину. | 280 | 40 | 200 | 60 | 0° |
-| 10 | Проверка оплаты | Оплата подтверждена? | Ждём ответа банка | 743 | 11 | 210 | 118 | 0° |
+| 1 | Start / end | Start |  | 114 | 34 | 156 | 60 | 0° |
+| 2 | Input / output | Order details | The user picks items and a delivery address. | 106 | 135 | 172 | 72 | 0° |
+| 3 | Decision | In stock? | Check stock for every SKU. | 112 | 260 | 160 | 96 | 0° |
+| 4 | Display | Report shortage | Show which items are missing. | 106 | 425 | 172 | 76 | 0° |
+| 5 | Block | Reserve items | Hold the items in stock for 15 minutes. | 490 | 272 | 168 | 72 | 0° |
+| 6 | Block | Payment | Create the payment and wait for approval. | 490 | 34 | 168 | 72 | 0° |
+| 7 | Subroutine | Pack the order | A warehouse worker packs the parcel. | 1020 | 32 | 176 | 76 | 0° |
+| 8 | Start / end | End |  | 1030 | 433 | 156 | 60 | 0° |
+| 9 | Text / comment | Comment | The shortage branch returns the user to the cart. | 280 | 40 | 200 | 60 | 0° |
+| 10 | Payment check | Payment approved? | Waiting for the bank | 743 | 11 | 210 | 118 | 0° |
 
-## Дополнительные поля
+## Extra fields
 
-| Блок | Ответственный | Способ | Метки |
+| Block | Owner | Method | Flags |
 | --- | --- | --- | --- |
-| Оплата подтверждена? | Петров | Карта | Срочно |
+| Payment approved? | Petrov | Card | Urgent |
 
-## Связи
+## Links
 
-| Откуда | Направление | Куда | Подпись |
+| From | Direction | To | Label |
 | --- | --- | --- | --- |
-| Начало | → | Данные заказа |  |
-| Данные заказа | → | Склад в наличии? |  |
-| Склад в наличии? | → | Резерв товара | да |
-| Склад в наличии? | → | Сообщить об отказе | нет |
-| Оплата подтверждена? | → | Сборка заказа |  |
-| Сообщить об отказе | → | Конец |  |
-| Комментарий | — | Склад в наличии? |  |
-| Резерв товара | → | Оплата |  |
-| Оплата | → | Оплата подтверждена? |  |
-| Сборка заказа | → | Конец |  |
+| Start | → | Order details |  |
+| Order details | → | In stock? |  |
+| In stock? | → | Reserve items | yes |
+| In stock? | → | Report shortage | no |
+| Payment approved? | → | Pack the order |  |
+| Report shortage | → | End |  |
+| Comment | — | In stock? |  |
+| Reserve items | → | Payment |  |
+| Payment | → | Payment approved? |  |
+| Pack the order | → | End |  |
 
-## Описания
+## Descriptions
 
-### Данные заказа
+### Order details
 
-Пользователь выбирает товары и адрес доставки.
+The user picks items and a delivery address.
 
-### Склад в наличии?
+### In stock?
 
-Проверяем остатки по каждому артикулу.
+Check stock for every SKU.
 
-### Сообщить об отказе
+### Report shortage
 
-Показываем, каких позиций не хватает.
+Show which items are missing.
 
-### Резерв товара
+### Reserve items
 
-Блокируем позиции на складе на 15 минут.
+Hold the items in stock for 15 minutes.
 
-### Оплата
+### Payment
 
-Создаём платёж и ждём подтверждения.
+Create the payment and wait for approval.
 
-### Сборка заказа
+### Pack the order
 
-Кладовщик комплектует посылку.
+A warehouse worker packs the parcel.
 
-### Комментарий
+### Comment
 
-Ветка отказа возвращает пользователя в корзину.
+The shortage branch returns the user to the cart.
 
-### Оплата подтверждена?
+### Payment approved?
 
-Ждём ответа банка
+Waiting for the bank
 
 ## Mermaid
 
 ```mermaid
 flowchart TD
-  nb_mxbsjp831ld202["Начало"]
-  nb_mxbsjp83zef78k["Данные заказа"]
-  nb_mxbsjp837dntyd["Склад в наличии?"]
-  nb_mxbsjp83cvmhj6["Сообщить об отказе"]
-  nb_mxbsjp83ang00w["Резерв товара"]
-  nb_mxbsjp8345zupj["Оплата"]
-  nb_mxbsjp83nd6tzc["Сборка заказа"]
-  nb_mxbsjp83xsjw8k["Конец"]
-  nb_mxbsjp837lranl["Комментарий"]
-  nb_mxbsjp83rc1ohr["Оплата подтверждена?"]
+  nb_mxbsjp831ld202["Start"]
+  nb_mxbsjp83zef78k["Order details"]
+  nb_mxbsjp837dntyd["In stock?"]
+  nb_mxbsjp83cvmhj6["Report shortage"]
+  nb_mxbsjp83ang00w["Reserve items"]
+  nb_mxbsjp8345zupj["Payment"]
+  nb_mxbsjp83nd6tzc["Pack the order"]
+  nb_mxbsjp83xsjw8k["End"]
+  nb_mxbsjp837lranl["Comment"]
+  nb_mxbsjp83rc1ohr["Payment approved?"]
   nb_mxbsjp831ld202 --> nb_mxbsjp83zef78k
   nb_mxbsjp83zef78k --> nb_mxbsjp837dntyd
-  nb_mxbsjp837dntyd -->|да| nb_mxbsjp83ang00w
-  nb_mxbsjp837dntyd -->|нет| nb_mxbsjp83cvmhj6
+  nb_mxbsjp837dntyd -->|yes| nb_mxbsjp83ang00w
+  nb_mxbsjp837dntyd -->|no| nb_mxbsjp83cvmhj6
   nb_mxbsjp83rc1ohr --> nb_mxbsjp83nd6tzc
   nb_mxbsjp83cvmhj6 --> nb_mxbsjp83xsjw8k
   nb_mxbsjp837lranl --- nb_mxbsjp837dntyd
@@ -114,12 +114,12 @@ flowchart TD
   nb_mxbsjp83nd6tzc --> nb_mxbsjp83xsjw8k
 ```
 
-## Данные схемы
+## Diagram data
 
 ```diagram-json
 {
   "version": 3,
-  "name": "Пример: оформление заказа",
+  "name": "Sample: order processing",
   "view": {
     "zoom": 1,
     "scrollX": 0,
@@ -128,7 +128,7 @@ flowchart TD
   "blockTypes": [
     {
       "id": "ct_mxbsjp83zqd5fw",
-      "name": "Проверка оплаты",
+      "name": "Payment check",
       "shape": "subroutine",
       "fill": "#fff4e5",
       "stroke": "#f79009",
@@ -140,7 +140,7 @@ flowchart TD
     {
       "id": "f_mxbsjp83bk0xul",
       "type": "ct_mxbsjp83zqd5fw",
-      "name": "Ответственный",
+      "name": "Owner",
       "kind": "text",
       "multi": true,
       "options": [],
@@ -149,23 +149,23 @@ flowchart TD
     {
       "id": "f_mxbsjp837buojz",
       "type": "ct_mxbsjp83zqd5fw",
-      "name": "Способ",
+      "name": "Method",
       "kind": "list",
       "multi": true,
       "options": [
         {
           "id": "o_mxbsjp83298zvy",
-          "name": "Карта",
+          "name": "Card",
           "image": ""
         },
         {
           "id": "o_mxbsjp83hf7xmm",
-          "name": "СБП",
+          "name": "Instant transfer",
           "image": ""
         },
         {
           "id": "o_mxbsjp83u8f55a",
-          "name": "Наличные",
+          "name": "Cash",
           "image": ""
         }
       ],
@@ -174,18 +174,18 @@ flowchart TD
     {
       "id": "f_mxbsjp83cmkr2p",
       "type": "ct_mxbsjp83zqd5fw",
-      "name": "Метки",
+      "name": "Flags",
       "kind": "list-image",
       "multi": true,
       "options": [
         {
           "id": "o_mxbsjp83c5mhvl",
-          "name": "Срочно",
+          "name": "Urgent",
           "image": ""
         },
         {
           "id": "o_mxbsjp830y59ow",
-          "name": "Повтор",
+          "name": "Repeat",
           "image": ""
         }
       ],
@@ -202,7 +202,7 @@ flowchart TD
       "w": 156,
       "h": 60,
       "angle": 0,
-      "title": "Начало",
+      "title": "Start",
       "description": "",
       "fill": "#ffffff",
       "stroke": "",
@@ -216,8 +216,8 @@ flowchart TD
       "w": 172,
       "h": 72,
       "angle": 0,
-      "title": "Данные заказа",
-      "description": "Пользователь выбирает товары и адрес доставки.",
+      "title": "Order details",
+      "description": "The user picks items and a delivery address.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -230,8 +230,8 @@ flowchart TD
       "w": 160,
       "h": 96,
       "angle": 0,
-      "title": "Склад в наличии?",
-      "description": "Проверяем остатки по каждому артикулу.",
+      "title": "In stock?",
+      "description": "Check stock for every SKU.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -244,8 +244,8 @@ flowchart TD
       "w": 172,
       "h": 76,
       "angle": 0,
-      "title": "Сообщить об отказе",
-      "description": "Показываем, каких позиций не хватает.",
+      "title": "Report shortage",
+      "description": "Show which items are missing.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -258,8 +258,8 @@ flowchart TD
       "w": 168,
       "h": 72,
       "angle": 0,
-      "title": "Резерв товара",
-      "description": "Блокируем позиции на складе на 15 минут.",
+      "title": "Reserve items",
+      "description": "Hold the items in stock for 15 minutes.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -272,8 +272,8 @@ flowchart TD
       "w": 168,
       "h": 72,
       "angle": 0,
-      "title": "Оплата",
-      "description": "Создаём платёж и ждём подтверждения.",
+      "title": "Payment",
+      "description": "Create the payment and wait for approval.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -286,8 +286,8 @@ flowchart TD
       "w": 176,
       "h": 76,
       "angle": 0,
-      "title": "Сборка заказа",
-      "description": "Кладовщик комплектует посылку.",
+      "title": "Pack the order",
+      "description": "A warehouse worker packs the parcel.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -300,7 +300,7 @@ flowchart TD
       "w": 156,
       "h": 60,
       "angle": 0,
-      "title": "Конец",
+      "title": "End",
       "description": "",
       "fill": "#ffffff",
       "stroke": "",
@@ -314,8 +314,8 @@ flowchart TD
       "w": 200,
       "h": 60,
       "angle": 0,
-      "title": "Комментарий",
-      "description": "Ветка отказа возвращает пользователя в корзину.",
+      "title": "Comment",
+      "description": "The shortage branch returns the user to the cart.",
       "fill": "transparent",
       "stroke": "",
       "fields": {}
@@ -328,12 +328,12 @@ flowchart TD
       "w": 210,
       "h": 118,
       "angle": 0,
-      "title": "Оплата подтверждена?",
-      "description": "Ждём ответа банка",
+      "title": "Payment approved?",
+      "description": "Waiting for the bank",
       "fill": "#fff4e5",
       "stroke": "",
       "fields": {
-        "f_mxbsjp83bk0xul": "Петров",
+        "f_mxbsjp83bk0xul": "Petrov",
         "f_mxbsjp837buojz": [
           "o_mxbsjp83298zvy"
         ],
@@ -369,7 +369,7 @@ flowchart TD
       "fromSide": "e",
       "toSide": "w",
       "direction": "forward",
-      "label": "да"
+      "label": "yes"
     },
     {
       "id": "e_mxbsjp843zz1fb",
@@ -378,7 +378,7 @@ flowchart TD
       "fromSide": "s",
       "toSide": "n",
       "direction": "forward",
-      "label": "нет"
+      "label": "no"
     },
     {
       "id": "e_mxbsjp84htlk44",

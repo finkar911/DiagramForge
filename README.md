@@ -130,12 +130,12 @@ Or serve the folder with any static server if your browser restricts `file://` s
 npx serve .
 ```
 
-The diagram you see on the first run is `example.md` — an order-processing flow with one
-custom block type and three typed fields. Load it back any time with **Load** (`.md` and
-`.json` both work). `example-custom.json` shows the other attribute kinds and row templates.
+The diagram you see on the first run is `example.md` — an order-processing flow in English
+with one custom block type and three typed fields. Load it back any time with **Load**
+(`.md` and `.json` both work). `exampleRu.json` is the same diagram in Russian.
 
-`example.md` is the single source for the start diagram: `js/demo-document.js` and
-`example.json` are generated from it, so edit the Markdown and regenerate:
+`example.md` is the single source for the start diagram: `js/demo-document.js` is generated
+from it, so edit the Markdown and regenerate:
 
 ```powershell
 node tools/build-demo.js
@@ -211,11 +211,10 @@ js/main.js            palette, inspector, dialogs, chrome
 js/demo-document.js   generated copy of example.md, used as the start diagram
 js/skills-embedded.js generated copy of skills/ for the in-app download
 skills/               agent skills + format reference + generator
-tools/build-demo.js   regenerates demo-document.js and example.json from example.md
+tools/build-demo.js   regenerates demo-document.js from example.md
 docs/hero.png         screenshot for this README
-example.md            start diagram: order processing, custom type, typed fields
-example.json          the same diagram as plain JSON
-example-custom.json   custom types, all attribute kinds, templates
+example.md            start diagram (English): order processing, custom type, typed fields
+exampleRu.json        the same diagram in Russian, as plain JSON
 ```
 
 No dependencies, no bundler, no framework. Plain ES2019 JavaScript and the DOM.

@@ -1,8 +1,8 @@
 'use strict';
 
 /**
- * Regenerates js/demo-document.js and example.json from example.md, so the start diagram,
- * the shipped Markdown example and the JSON sample always describe the same diagram.
+ * Regenerates js/demo-document.js from example.md, so the start diagram and the shipped
+ * Markdown example are always the same document.
  *
  * Run from the project folder:
  *
@@ -14,7 +14,6 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const mdPath = path.join(root, 'example.md');
 const jsPath = path.join(root, 'js', 'demo-document.js');
-const jsonPath = path.join(root, 'example.json');
 
 const md = fs.readFileSync(mdPath, 'utf8');
 const fence = '```';
@@ -41,7 +40,5 @@ const js = [
 ].join('\n');
 
 fs.writeFileSync(jsPath, js, 'utf8');
-fs.writeFileSync(jsonPath, JSON.stringify(raw, null, 2) + '\n', 'utf8');
 
-console.log(`wrote ${path.relative(root, jsPath)} (${js.length} bytes)`);
-console.log(`wrote ${path.relative(root, jsonPath)} (${raw.blocks.length} blocks, ${raw.edges.length} edges)`);
+console.log(`wrote ${path.relative(root, jsPath)} (${js.length} bytes, ${raw.blocks.length} blocks, ${raw.edges.length} edges)`);

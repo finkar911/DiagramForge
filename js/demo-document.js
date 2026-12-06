@@ -4,7 +4,7 @@
 // The start diagram is the same document users get when they open example.md.
 const DEMO_DOCUMENT = {
   "version": 3,
-  "name": "Пример: оформление заказа",
+  "name": "Sample: order processing",
   "view": {
     "zoom": 1,
     "scrollX": 0,
@@ -13,7 +13,7 @@ const DEMO_DOCUMENT = {
   "blockTypes": [
     {
       "id": "ct_mxbsjp83zqd5fw",
-      "name": "Проверка оплаты",
+      "name": "Payment check",
       "shape": "subroutine",
       "fill": "#fff4e5",
       "stroke": "#f79009",
@@ -25,7 +25,7 @@ const DEMO_DOCUMENT = {
     {
       "id": "f_mxbsjp83bk0xul",
       "type": "ct_mxbsjp83zqd5fw",
-      "name": "Ответственный",
+      "name": "Owner",
       "kind": "text",
       "multi": true,
       "options": [],
@@ -34,23 +34,23 @@ const DEMO_DOCUMENT = {
     {
       "id": "f_mxbsjp837buojz",
       "type": "ct_mxbsjp83zqd5fw",
-      "name": "Способ",
+      "name": "Method",
       "kind": "list",
       "multi": true,
       "options": [
         {
           "id": "o_mxbsjp83298zvy",
-          "name": "Карта",
+          "name": "Card",
           "image": ""
         },
         {
           "id": "o_mxbsjp83hf7xmm",
-          "name": "СБП",
+          "name": "Instant transfer",
           "image": ""
         },
         {
           "id": "o_mxbsjp83u8f55a",
-          "name": "Наличные",
+          "name": "Cash",
           "image": ""
         }
       ],
@@ -59,18 +59,18 @@ const DEMO_DOCUMENT = {
     {
       "id": "f_mxbsjp83cmkr2p",
       "type": "ct_mxbsjp83zqd5fw",
-      "name": "Метки",
+      "name": "Flags",
       "kind": "list-image",
       "multi": true,
       "options": [
         {
           "id": "o_mxbsjp83c5mhvl",
-          "name": "Срочно",
+          "name": "Urgent",
           "image": ""
         },
         {
           "id": "o_mxbsjp830y59ow",
-          "name": "Повтор",
+          "name": "Repeat",
           "image": ""
         }
       ],
@@ -87,7 +87,7 @@ const DEMO_DOCUMENT = {
       "w": 156,
       "h": 60,
       "angle": 0,
-      "title": "Начало",
+      "title": "Start",
       "description": "",
       "fill": "#ffffff",
       "stroke": "",
@@ -101,8 +101,8 @@ const DEMO_DOCUMENT = {
       "w": 172,
       "h": 72,
       "angle": 0,
-      "title": "Данные заказа",
-      "description": "Пользователь выбирает товары и адрес доставки.",
+      "title": "Order details",
+      "description": "The user picks items and a delivery address.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -115,8 +115,8 @@ const DEMO_DOCUMENT = {
       "w": 160,
       "h": 96,
       "angle": 0,
-      "title": "Склад в наличии?",
-      "description": "Проверяем остатки по каждому артикулу.",
+      "title": "In stock?",
+      "description": "Check stock for every SKU.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -129,8 +129,8 @@ const DEMO_DOCUMENT = {
       "w": 172,
       "h": 76,
       "angle": 0,
-      "title": "Сообщить об отказе",
-      "description": "Показываем, каких позиций не хватает.",
+      "title": "Report shortage",
+      "description": "Show which items are missing.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -143,8 +143,8 @@ const DEMO_DOCUMENT = {
       "w": 168,
       "h": 72,
       "angle": 0,
-      "title": "Резерв товара",
-      "description": "Блокируем позиции на складе на 15 минут.",
+      "title": "Reserve items",
+      "description": "Hold the items in stock for 15 minutes.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -157,8 +157,8 @@ const DEMO_DOCUMENT = {
       "w": 168,
       "h": 72,
       "angle": 0,
-      "title": "Оплата",
-      "description": "Создаём платёж и ждём подтверждения.",
+      "title": "Payment",
+      "description": "Create the payment and wait for approval.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -171,8 +171,8 @@ const DEMO_DOCUMENT = {
       "w": 176,
       "h": 76,
       "angle": 0,
-      "title": "Сборка заказа",
-      "description": "Кладовщик комплектует посылку.",
+      "title": "Pack the order",
+      "description": "A warehouse worker packs the parcel.",
       "fill": "#ffffff",
       "stroke": "",
       "fields": {}
@@ -185,7 +185,7 @@ const DEMO_DOCUMENT = {
       "w": 156,
       "h": 60,
       "angle": 0,
-      "title": "Конец",
+      "title": "End",
       "description": "",
       "fill": "#ffffff",
       "stroke": "",
@@ -199,8 +199,8 @@ const DEMO_DOCUMENT = {
       "w": 200,
       "h": 60,
       "angle": 0,
-      "title": "Комментарий",
-      "description": "Ветка отказа возвращает пользователя в корзину.",
+      "title": "Comment",
+      "description": "The shortage branch returns the user to the cart.",
       "fill": "transparent",
       "stroke": "",
       "fields": {}
@@ -213,12 +213,12 @@ const DEMO_DOCUMENT = {
       "w": 210,
       "h": 118,
       "angle": 0,
-      "title": "Оплата подтверждена?",
-      "description": "Ждём ответа банка",
+      "title": "Payment approved?",
+      "description": "Waiting for the bank",
       "fill": "#fff4e5",
       "stroke": "",
       "fields": {
-        "f_mxbsjp83bk0xul": "Петров",
+        "f_mxbsjp83bk0xul": "Petrov",
         "f_mxbsjp837buojz": [
           "o_mxbsjp83298zvy"
         ],
@@ -254,7 +254,7 @@ const DEMO_DOCUMENT = {
       "fromSide": "e",
       "toSide": "w",
       "direction": "forward",
-      "label": "да"
+      "label": "yes"
     },
     {
       "id": "e_mxbsjp843zz1fb",
@@ -263,7 +263,7 @@ const DEMO_DOCUMENT = {
       "fromSide": "s",
       "toSide": "n",
       "direction": "forward",
-      "label": "нет"
+      "label": "no"
     },
     {
       "id": "e_mxbsjp84htlk44",

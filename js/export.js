@@ -60,47 +60,47 @@ function blockName(b) {
 function toMarkdown() {
   const data = toSerializable();
   const lines = [];
-  lines.push('# ' + (doc.state.name || 'Схема'));
+  lines.push('# ' + (doc.state.name || t('Схема')));
   lines.push('');
-  lines.push('_Экспорт DiagramForge. Блок ниже `diagram-json` хранит полное состояние схемы:');
+  lines.push(t('_Экспорт DiagramForge. Блок ниже `diagram-json` хранит полное состояние схемы:'));
   lines.push('position, size, rotation, descriptions, custom block types, extra fields and links.');
   lines.push('Load it back to edit._');
   lines.push('');
 
   if (data.blockTypes.length) {
-    lines.push('## Свои блоки');
+    lines.push('## ' + t('Свои блоки'));
     lines.push('');
-    lines.push('| Название | Форма | Заливка | Окантовка | Ш | В |');
+    lines.push(`| ${t('Название')} | ${t('Форма')} | ${t('Заливка')} | ${t('Окантовка')} | ${t('Ш')} | ${t('В')} |`);
     lines.push('| --- | --- | --- | --- | --- | --- |');
-    data.blockTypes.forEach(t => {
-      lines.push(`| ${cell(t.name)} | ${TYPE_TITLES[t.shape] || t.shape} | ${t.fill} | ${t.stroke} | ${t.w} | ${t.h} |`);
+    data.blockTypes.forEach(tp => {
+      lines.push(`| ${cell(tp.name)} | ${t(TYPE_TITLES[tp.shape] || tp.shape)} | ${tp.fill} | ${tp.stroke} | ${tp.w} | ${tp.h} |`);
     });
     lines.push('');
   }
 
   if (data.fieldDefs.length) {
-    lines.push('## Поля');
+    lines.push('## ' + t('Поля'));
     lines.push('');
-    lines.push('| Поле | Тип блока | Вид | Несколько | Вариантов | На блоке |');
+    lines.push(`| ${t('Поле')} | ${t('Тип блока')} | ${t('Вид')} | ${t('Несколько')} | ${t('Вариантов')} | ${t('На блоке')} |`);
     lines.push('| --- | --- | --- | --- | --- | --- |');
     data.fieldDefs.forEach(f => {
-      const typeName = TYPE_TITLES[f.type] || (data.blockTypes.find(t => t.id === f.type) || {}).name || f.type;
-      const shown = fieldVisible(f.type, f.id) ? 'да' : 'нет';
-      const columnCount = FIELD_KINDS[f.kind].attrs ? `, колонок: ${(f.attrs || []).length}` : '';
-      lines.push(`| ${cell(f.name)} | ${cell(typeName)} | ${FIELD_KINDS[f.kind].label} `
-        + `| ${FIELD_KINDS[f.kind].options ? (f.multi === false ? 'нет' : 'да') : '—'} `
+      const typeName = TYPE_TITLES[f.type] || (data.blockTypes.find(x => x.id === f.type) || {}).name || f.type;
+      const shown = fieldVisible(f.type, f.id) ? t('да') : t('нет');
+      const columnCount = FIELD_KINDS[f.kind].attrs ? `, ${t('колонок')}: ${(f.attrs || []).length}` : '';
+      lines.push(`| ${cell(f.name)} | ${cell(t(typeName))} | ${t(FIELD_KINDS[f.kind].label)} `
+        + `| ${FIELD_KINDS[f.kind].options ? (f.multi === false ? t('нет') : t('да')) : '—'} `
         + `| ${(f.options || []).length}${columnCount} | ${shown} |`);
     });
     lines.push('');
   }
 
-  lines.push('## Блоки');
+  lines.push('## ' + t('Блоки'));
   lines.push('');
-  lines.push('| # | Тип | Заголовок | Описание | X | Y | Ш | В | Угол |');
+  lines.push(`| # | ${t('Тип')} | ${t('Заголовок')} | ${t('Описание')} | X | Y | ${t('Ш')} | ${t('В')} | ${t('Угол')} |`);
   lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
   data.blocks.forEach((b, i) => {
     const def = typeDefinition(b.type);
-    lines.push(`| ${i + 1} | ${cell(def.custom ? def.custom.name : (TYPE_TITLES[b.type] || b.type))} | ${cell(b.title)} | ${cell(b.description)} `
+    lines.push(`| ${i + 1} | ${cell(def.custom ? def.custom.name : t(TYPE_TITLES[b.type] || b.type))} | ${cell(b.title)} | ${cell(b.description)} `
       + `| ${b.x} | ${b.y} | ${b.w} | ${b.h} | ${b.angle}° |`);
   });
   lines.push('');
@@ -112,9 +112,9 @@ function toMarkdown() {
       if (names.includes(f.name)) return;
       if (withFields.some(b => b.fields[f.id])) names.push(f.name);
     });
-    lines.push('## Дополнительные поля');
+    lines.push('## ' + t('Дополнительные поля'));
     lines.push('');
-    lines.push('| Блок | ' + names.map(cell).join(' | ') + ' |');
+    lines.push(`| ${t('Блок')} | ` + names.map(cell).join(' | ') + ' |');
     lines.push('| --- | ' + names.map(() => '---').join(' | ') + ' |');
     withFields.forEach(b => {
       const cells = names.map(name => {
@@ -128,9 +128,9 @@ function toMarkdown() {
   }
 
   const arrows = { forward: '→', backward: '←', both: '↔', none: '—' };
-  lines.push('## Связи');
+  lines.push('## ' + t('Связи'));
   lines.push('');
-  lines.push('| Откуда | Направление | Куда | Подпись |');
+  lines.push(`| ${t('Откуда')} | ${t('Направление')} | ${t('Куда')} | ${t('Подпись')} |`);
   lines.push('| --- | --- | --- | --- |');
   data.edges.forEach(e => {
     const from = data.blocks.find(b => b.id === e.from);
@@ -141,7 +141,7 @@ function toMarkdown() {
   lines.push('');
 
   if (data.blocks.some(b => b.description)) {
-    lines.push('## Описания');
+    lines.push('## ' + t('Описания'));
     lines.push('');
     data.blocks.forEach(b => {
       if (!b.description) return;
@@ -168,7 +168,7 @@ function toMarkdown() {
   lines.push('```');
   lines.push('');
 
-  lines.push('## Данные схемы');
+  lines.push('## ' + t('Данные схемы'));
   lines.push('');
   lines.push('```diagram-json');
   lines.push(JSON.stringify(data, null, 2));

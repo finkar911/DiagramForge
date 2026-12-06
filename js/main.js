@@ -618,7 +618,8 @@ function templateTitle(def, template) {
     .map(attr => {
       const value = template.values ? template.values[attr.id] : '';
       if (!value) return '';
-      return `${attr.name}: ${attrType(attr) === 'image' ? 'картинка' : value}`;
+      // Column names and values are user data; only the "picture" marker is UI copy.
+      return `${attr.name}: ${attrType(attr) === 'image' ? (typeof t === 'function' ? t('картинка') : 'картинка') : value}`;
     })
     .filter(Boolean);
   return parts.length ? parts.join(', ') : template.name;
@@ -1707,7 +1708,9 @@ function buildTextEditor(block, def) {
   const input = document.createElement('input');
   input.type = 'text';
   input.value = fieldRawValue(block, def);
+  // The field name is user data: keep it out of the translation pass.
   input.placeholder = def.name;
+  input.dataset.i18nSkip = '';
   input.dataset.def = def.id;
   input.addEventListener('input', () => {
     const target = blockById(block.id);
